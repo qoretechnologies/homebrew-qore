@@ -40,14 +40,14 @@ class Qore < Formula
   uses_from_macos "zlib"
 
   def install
-    prefix_path = %w[llvm openssl@4 icu4c].map { |f| Formula[f].opt_prefix }.join(";")
+    prefix_path = %w[llvm openssl@4 icu4c].map { |f| formula_opt_prefix(f) }.join(";")
     # Homebrew builds without network access: QORE_REQUIRE_SYSTEM_DEPENDENCIES makes a dependency missing from the
     # formula fail the configuration instead of starting a download of its fallback source.
     args = %W[
       -DSINGLE_COMPILATION_UNIT=ON
       -DQORE_REQUIRE_SYSTEM_DEPENDENCIES=ON
       -DCMAKE_PREFIX_PATH=#{prefix_path}
-      -DOPENSSL_ROOT_DIR=#{Formula["openssl@4"].opt_prefix}
+      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@4")}
     ]
 
     system "cmake", "-S", ".", "-B", "build", "-G", "Ninja", *args, *std_cmake_args
