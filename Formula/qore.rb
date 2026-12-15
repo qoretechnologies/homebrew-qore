@@ -1,5 +1,5 @@
 class Qore < Formula
-  desc "Multithreaded, sandboxable programming language with LLVM JIT and AOT compilation"
+  desc "Multithreaded, sandboxable programming language with LLVM JIT and AOT"
   homepage "https://qore.org"
   license any_of: ["MIT", "LGPL-2.1-only", "GPL-2.0-or-later"]
   # Qore 3.0 has no release yet: until it does, the tap builds the development branch
@@ -67,10 +67,11 @@ class Qore < Formula
       cp r.cached_download, dir/File.basename(r.url)
     end
 
+    prefix_path = %w[llvm openssl@3 icu4c].map { |f| Formula[f].opt_prefix }.join(";")
     args = %W[
       -DSINGLE_COMPILATION_UNIT=ON
       -DQORE_THIRD_PARTY_MIRROR=file://#{mirror}
-      -DCMAKE_PREFIX_PATH=#{Formula["llvm"].opt_prefix};#{Formula["openssl@3"].opt_prefix};#{Formula["icu4c"].opt_prefix}
+      -DCMAKE_PREFIX_PATH=#{prefix_path}
       -DOPENSSL_ROOT_DIR=#{Formula["openssl@3"].opt_prefix}
     ]
 
