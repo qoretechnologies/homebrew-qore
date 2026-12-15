@@ -1,0 +1,42 @@
+name: brew test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # the formula builds Qore's develop branch until 3.0.0 is released: check it weekly
+    - cron: "0 6 * * 1"
+
+jobs:
+  style:
+    runs-on: macos-15
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+      - run: brew style qoretechnologies/qore
+      - run: brew audit --strict --new --formula qoretechnologies/qore/qore
+
+  build:
+    needs: style
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 300
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+      - name: Build Qore from source
+        run: brew install --HEAD --build-from-source --verbose qoretechnologies/qore/qore
+      - name: Test
+        run: brew test --verbose qoretechnologies/qore/qore
+      - name: Linkage
+        run: brew linkage --test qoretechnologies/qore/qore
+      - name: Upload the build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ matrix.os }}
+          path: ~/Library/Logs/Homebrew/qore/
+          if-no-files-found: ignore
