@@ -19,7 +19,7 @@ class Qore < Formula
   depends_on "c-ares"
   depends_on "eigen"
   depends_on "gmp"
-  depends_on "icu4c"
+  depends_on "icu4c@79"
   depends_on "krb5"
   depends_on "libnghttp2"
   depends_on "libnghttp3"
@@ -32,6 +32,7 @@ class Qore < Formula
   # one OpenSSL for the whole process: apache-arrow, libngtcp2 and libnghttp3 use openssl@4
   depends_on "openssl@4"
   depends_on "pcre2"
+  depends_on "protobuf"
   depends_on "tree-sitter"
   depends_on "utf8proc"
   depends_on "zstd"
