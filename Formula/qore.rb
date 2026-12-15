@@ -27,6 +27,7 @@ class Qore < Formula
   depends_on "libyaml"
   depends_on "llvm"
   depends_on "lz4"
+  depends_on "mongo-c-driver"
   depends_on "mpfr"
   # one OpenSSL for the whole process: apache-arrow, libngtcp2 and libnghttp3 use openssl@4
   depends_on "openssl@4"
@@ -71,6 +72,8 @@ class Qore < Formula
     (testpath/"mods.qr").write <<~QORE
       %requires json
       %requires yaml
+      %requires mongodb
+      %requires MongoDbDataProvider
       printf("%s\\n", make_json({"a": 1}));
     QORE
     assert_equal '{"a":1}', shell_output("#{bin}/qore #{testpath}/mods.qr").strip
