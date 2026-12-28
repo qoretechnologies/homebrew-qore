@@ -28,7 +28,7 @@ class QoreSqlite3Module < Formula
     ENV["QORE_MODULE_DIR"] = "#{lib}/qore-modules:#{share}/qore-modules"
     (testpath/"sqlite3_test.qr").write <<~QORE
       %requires sqlite3
-      Datasource ds("sqlite3::memory:");
+      Datasource ds("sqlite3", NOTHING, NOTHING, ":memory:");
       ds.exec("create table t (v integer)");
       ds.exec("insert into t values (42)");
       printf("%d\\n", ds.selectRow("select v from t").v);
