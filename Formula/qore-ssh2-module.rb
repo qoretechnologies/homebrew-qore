@@ -32,6 +32,6 @@ class QoreSsh2Module < Formula
       %requires ssh2
       printf("%y\\n", get_module_hash().hasKey("ssh2"));
     QORE
-    assert_equal "true", shell_output("#{Formula["qore"].opt_bin}/qore #{testpath}/ssh2_test.qr").strip
+    assert_equal "true", shell_output("#{formula_opt_bin("qore")}/qore #{testpath}/ssh2_test.qr").strip
   end
 end

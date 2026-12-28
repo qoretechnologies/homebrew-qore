@@ -31,6 +31,6 @@ class QorePgsqlModule < Formula
       %requires pgsql
       printf("%y\\n", get_module_hash().hasKey("pgsql"));
     QORE
-    assert_equal "true", shell_output("#{Formula["qore"].opt_bin}/qore #{testpath}/pgsql_test.qr").strip
+    assert_equal "true", shell_output("#{formula_opt_bin("qore")}/qore #{testpath}/pgsql_test.qr").strip
   end
 end

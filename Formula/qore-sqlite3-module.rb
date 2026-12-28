@@ -33,6 +33,6 @@ class QoreSqlite3Module < Formula
       ds.exec("insert into t values (42)");
       printf("%d\\n", ds.selectRow("select v from t").v);
     QORE
-    assert_equal "42", shell_output("#{Formula["qore"].opt_bin}/qore #{testpath}/sqlite3_test.qr").strip
+    assert_equal "42", shell_output("#{formula_opt_bin("qore")}/qore #{testpath}/sqlite3_test.qr").strip
   end
 end

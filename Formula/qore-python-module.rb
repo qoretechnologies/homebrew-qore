@@ -12,7 +12,7 @@ class QorePythonModule < Formula
   depends_on "qoretechnologies/qore/qore"
 
   def install
-    python3 = Formula["python@3.14"].opt_bin/"python3.14"
+    python3 = formula_opt_bin("python@3.14")/"python3.14"
     prefix_path = %w[qore python@3.14].map { |f| formula_opt_prefix(f) }.join(";")
     args = %W[
       -DCMAKE_PREFIX_PATH=#{prefix_path}
@@ -32,6 +32,6 @@ class QorePythonModule < Formula
       %requires python
       printf("%y\\n", get_module_hash().hasKey("python"));
     QORE
-    assert_equal "true", shell_output("#{Formula["qore"].opt_bin}/qore #{testpath}/python_test.qr").strip
+    assert_equal "true", shell_output("#{formula_opt_bin("qore")}/qore #{testpath}/python_test.qr").strip
   end
 end

@@ -33,6 +33,6 @@ class QoreXmlModule < Formula
       hash<auto> h = parse_xml("<root><item>ok</item></root>");
       printf("%s\\n", h.root.item);
     QORE
-    assert_equal "ok", shell_output("#{Formula["qore"].opt_bin}/qore #{testpath}/xml_test.qr").strip
+    assert_equal "ok", shell_output("#{formula_opt_bin("qore")}/qore #{testpath}/xml_test.qr").strip
   end
 end
