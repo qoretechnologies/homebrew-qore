@@ -31,6 +31,7 @@ class QoreSqlite3Module < Formula
       Datasource ds("sqlite3", NOTHING, NOTHING, ":memory:");
       ds.exec("create table t (v integer)");
       ds.exec("insert into t values (42)");
+      ds.commit();
       printf("%d\\n", ds.selectRow("select v from t").v);
     QORE
     assert_equal "42", shell_output("#{formula_opt_bin("qore")}/qore #{testpath}/sqlite3_test.qr").strip
