@@ -6,16 +6,26 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    # the formula builds Qore's develop branch until 3.0.0 is released: check it weekly
+    # the formulas build Qore's develop branch until 3.0.0 is released: check them weekly
     - cron: "0 6 * * 1"
 
 jobs:
   style:
     runs-on: macos-15
     steps:
+      - uses: actions/checkout@v4
       - uses: Homebrew/actions/setup-homebrew@main
+      - name: Sync tap checkout
+        run: |
+          TAP_DIR="$(brew --repository qoretechnologies/qore)"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          rm -rf "$TAP_DIR"
+          ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
       - run: brew style qoretechnologies/qore
-      - run: brew audit --strict --new --formula qoretechnologies/qore/qore
+      - run: |
+          for f in qore qore-xml-module qore-pgsql-module qore-mysql-module qore-sqlite3-module qore-jni-module qore-python-module qore-ssh2-module; do
+            brew audit --strict --new --formula "qoretechnologies/qore/$f"
+          done
 
   build:
     strategy:
@@ -23,19 +33,33 @@ jobs:
       matrix:
         os: [macos-15, macos-15-intel]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 300
+    timeout-minutes: 360
     steps:
+      - uses: actions/checkout@v4
       - uses: Homebrew/actions/setup-homebrew@main
-      - name: Build Qore from source
-        run: brew install --HEAD --build-from-source --verbose qoretechnologies/qore/qore
-      - name: Test
-        run: brew test --verbose qoretechnologies/qore/qore
-      - name: Linkage
-        run: brew linkage --test qoretechnologies/qore/qore
+      - name: Sync tap checkout
+        run: |
+          TAP_DIR="$(brew --repository qoretechnologies/qore)"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          rm -rf "$TAP_DIR"
+          ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+      - name: Build and test Qore from source
+        run: |
+          brew install --HEAD --build-from-source --verbose qoretechnologies/qore/qore
+          brew test --verbose qoretechnologies/qore/qore
+          brew linkage --test qoretechnologies/qore/qore
+      - name: Build and test first module group
+        run: |
+          for f in qore-xml-module qore-pgsql-module qore-mysql-module qore-sqlite3-module qore-jni-module qore-python-module qore-ssh2-module; do
+            echo "=== $f ==="
+            brew install --HEAD --build-from-source --verbose "qoretechnologies/qore/$f"
+            brew test --verbose "qoretechnologies/qore/$f"
+            brew linkage --test "qoretechnologies/qore/$f"
+          done
       - name: Upload the build logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: logs-${{ matrix.os }}
-          path: ~/Library/Logs/Homebrew/qore/
+          path: ~/Library/Logs/Homebrew/
           if-no-files-found: ignore
