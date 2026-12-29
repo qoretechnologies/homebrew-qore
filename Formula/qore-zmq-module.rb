@@ -8,6 +8,7 @@ class QoreZmqModule < Formula
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
 
+  depends_on "gnutls"
   depends_on "qoretechnologies/qore/qore"
   depends_on "zeromq"
 
