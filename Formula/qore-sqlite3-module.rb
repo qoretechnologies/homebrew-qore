@@ -18,6 +18,8 @@ class QoreSqlite3Module < Formula
       -DQORE_MODULE_DIR=#{lib}/qore-modules
       -DQORE_USER_MODULE_DIR=#{share}/qore-modules
       -DQORE_METADATA_DIR_OVERRIDE=#{share}/qore/metadata
+      -DQORE_CATALOG_DIR=#{share}/qore/i18n
+      -DQORE_DOXYGEN_MODULE_TAG_DIR=#{share}/qore/module-tags
     ]
 
     system "cmake", "-S", ".", "-B", "build", "-G", "Ninja", *args, *std_cmake_args
