@@ -8,15 +8,24 @@ class QoreXmlModule < Formula
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
 
-  depends_on "libxml2"
   depends_on "openssl@4"
   depends_on "qoretechnologies/qore/qore"
 
+  resource "libxml2" do
+    url "https://download.gnome.org/sources/libxml2/2.15/libxml2-2.15.4.tar.xz"
+    sha256 "98087fd181d9070724f3fbc65c7377db03038eb92bd882374daff44940138821"
+  end
+
   def install
-    prefix_path = %w[qore openssl@4 libxml2].map { |f| formula_opt_prefix(f) }.join(";")
+    libxml2_src = buildpath/"vendor/libxml2"
+    resource("libxml2").stage libxml2_src
+
+    prefix_path = %w[qore openssl@4].map { |f| formula_opt_prefix(f) }.join(";")
     args = %W[
       -DCMAKE_PREFIX_PATH=#{prefix_path}
       -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@4")}
+      -DQORE_XML_LIBXML2_PROVIDER=BUNDLED
+      -DFETCHCONTENT_SOURCE_DIR_QORE_XML_LIBXML2=#{libxml2_src}
       -DQORE_MODULES_DIR=#{lib}/qore-modules
       -DQORE_USER_MODULES_DIR=#{share}/qore-modules
     ]
