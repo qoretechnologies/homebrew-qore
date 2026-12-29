@@ -17,8 +17,9 @@ class QoreMysqlModule < Formula
     args = %W[
       -DCMAKE_PREFIX_PATH=#{prefix_path}
       -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@4")}
-      -DQORE_MODULES_DIR=#{lib}/qore-modules
-      -DQORE_USER_MODULES_DIR=#{share}/qore-modules
+      -DQORE_MODULE_DIR=#{lib}/qore-modules
+      -DQORE_USER_MODULE_DIR=#{share}/qore-modules
+      -DQORE_METADATA_DIR_OVERRIDE=#{share}/qore/metadata
     ]
 
     system "cmake", "-S", ".", "-B", "build", "-G", "Ninja", *args, *std_cmake_args
