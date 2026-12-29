@@ -36,6 +36,6 @@ class QoreJniModule < Formula
       %requires jni
       printf("%y\\n", get_module_hash().hasKey("jni"));
     QORE
-    assert_equal "true", shell_output("#{formula_opt_bin("qore")}/qore #{testpath}/jni_test.qr").strip
+    assert_equal "True", shell_output("#{formula_opt_bin("qore")}/qore #{testpath}/jni_test.qr").strip
   end
 end
