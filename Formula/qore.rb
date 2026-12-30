@@ -29,7 +29,6 @@ class Qore < Formula
   depends_on "lz4"
   depends_on "mongo-c-driver"
   depends_on "mpfr"
-  depends_on "onnxruntime"
   # one OpenSSL for the whole process: apache-arrow, libngtcp2 and libnghttp3 use openssl@4
   depends_on "openssl@4"
   depends_on "pcre2"
@@ -42,8 +41,24 @@ class Qore < Formula
   uses_from_macos "libiconv"
   uses_from_macos "zlib"
 
+  on_arm do
+    depends_on "qoretechnologies/qore/onnxruntime-webgpu"
+  end
+
+  on_intel do
+    depends_on "onnxruntime"
+  end
+
   def install
-    prefix_path = %w[llvm onnxruntime openssl@4 icu4c].map { |f| formula_opt_prefix(f) }.join(";")
+    ort_formula = Hardware::CPU.arm? ? "onnxruntime-webgpu" : "onnxruntime"
+    ort_prefix = formula_opt_prefix(ort_formula)
+    ENV.prepend_path "PKG_CONFIG_PATH", "#{ort_prefix}/lib/pkgconfig"
+    prefix_path = [
+      formula_opt_prefix("llvm"),
+      ort_prefix,
+      formula_opt_prefix("openssl@4"),
+      formula_opt_prefix("icu4c"),
+    ].join(";")
     # Homebrew builds without network access: QORE_REQUIRE_SYSTEM_DEPENDENCIES makes a dependency missing from the
     # formula fail the configuration instead of starting a download of its fallback source.
     args = %W[
@@ -83,12 +98,23 @@ class Qore < Formula
     assert_equal '{"a":1}', shell_output("#{bin}/qore #{testpath}/mods.qr").strip
 
     # ml ONNX Runtime and tokenizer support
+    required_providers = if Hardware::CPU.arm?
+      '("WebGpuExecutionProvider", "CoreMLExecutionProvider", "CPUExecutionProvider")'
+    else
+      '("CPUExecutionProvider",)'
+    end
     (testpath/"ml_onnx.qr").write <<~QORE
       %requires ml
       %requires tokenizer
       auto caps = ML::ml_get_capabilities();
-      if (!caps.has_onnx || !caps.onnx_providers.size()) {
-          throw "TEST-ERROR", sprintf("missing ONNX providers: %y", caps);
+      if (!caps.has_onnx) {
+          throw "TEST-ERROR", sprintf("missing ONNX support: %y", caps);
+      }
+      list<string> req = #{required_providers};
+      foreach string p in (req) {
+          if (!inlist(p, caps.onnx_providers)) {
+              throw "TEST-ERROR", sprintf("missing provider %y in %y", p, caps.onnx_providers);
+          }
       }
       printf("ONNX_OK\\n");
     QORE
