@@ -15,6 +15,7 @@ class QoreTreesitterModule < Formula
     prefix_path = %w[qore tree-sitter].map { |f| formula_opt_prefix(f) }.join(";")
     args = %W[
       -DCMAKE_PREFIX_PATH=#{prefix_path}
+      -DTREE_SITTER_QORE_SRC_DIR=#{formula_opt_prefix("qore")}/share/qore/treesitter/tree-sitter-qore/src
       -DQORE_MODULE_DIR=#{lib}/qore-modules
       -DQORE_USER_MODULE_DIR=#{share}/qore-modules
       -DQORE_METADATA_DIR_OVERRIDE=#{share}/qore/metadata

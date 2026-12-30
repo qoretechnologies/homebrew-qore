@@ -16,6 +16,7 @@ class QoreProjModule < Formula
     prefix_path = %w[qore proj].map { |f| formula_opt_prefix(f) }.join(";")
     args = %W[
       -DCMAKE_PREFIX_PATH=#{prefix_path}
+      -DQORE_BUILDTREE_USER_MODULE_PATH=#{formula_opt_prefix("qore-geos-module")}/lib/qore-modules
       -DQORE_MODULE_DIR=#{lib}/qore-modules
       -DQORE_USER_MODULE_DIR=#{share}/qore-modules
       -DQORE_METADATA_DIR_OVERRIDE=#{share}/qore/metadata
