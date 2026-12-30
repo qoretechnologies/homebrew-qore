@@ -9,6 +9,8 @@ class QoreCairoModule < Formula
   depends_on "pkgconf" => :build
 
   depends_on "cairo"
+  depends_on "gdk-pixbuf"
+  depends_on "gettext"
   depends_on "glib"
   depends_on "librsvg"
   depends_on "qoretechnologies/qore/qore"
