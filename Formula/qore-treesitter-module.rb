@@ -33,7 +33,7 @@ class QoreTreesitterModule < Formula
 
   resource "tree-sitter-markdown" do
     url "https://github.com/tree-sitter-grammars/tree-sitter-markdown/archive/refs/tags/v0.5.3.tar.gz"
-    sha256 "df845b1ab7c7c163ec57d7fa17170c92b04be199bddab02523636efec5224ab"
+    sha256 "df845b1ab7c7c163ec57d7fa17170c92b04be199bddab02523636efec5224ab6"
   end
 
   resource "tree-sitter-python" do
