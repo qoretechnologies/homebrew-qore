@@ -13,7 +13,7 @@ class OnnxruntimeWebgpu < Formula
     (include/"onnxruntime").install Dir["include/*.h"]
     lib.install "lib/libonnxruntime.#{version}.dylib"
     dylib = lib/"libonnxruntime.#{version}.dylib"
-    system "install_name_tool", "-id", "#{opt_lib}/libonnxruntime.#{version}.dylib", dylib
+    MachO::Tools.change_dylib_id(dylib, "#{opt_lib}/libonnxruntime.#{version}.dylib")
     lib.install_symlink "libonnxruntime.#{version}.dylib" => "libonnxruntime.1.dylib"
     lib.install_symlink "libonnxruntime.#{version}.dylib" => "libonnxruntime.dylib"
 
