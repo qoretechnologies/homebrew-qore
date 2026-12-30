@@ -14,9 +14,20 @@ class QoreProjModule < Formula
 
   def install
     prefix_path = %w[qore proj].map { |f| formula_opt_prefix(f) }.join(";")
+    module_path = [
+      "#{buildpath}/qlib",
+      "#{buildpath}/build/qlib-qmod",
+      "#{buildpath}/build",
+      "#{formula_opt_prefix("qore-geos-module")}/lib/qore-modules",
+    ].join(":")
+    qm_env = [
+      "QORE_MODULE_DIR=#{module_path}",
+      "QORE_INCLUDE_DIR=",
+      "LD_LIBRARY_PATH=#{buildpath}/build:#{formula_opt_prefix("qore")}/lib",
+    ].join(";")
     args = %W[
       -DCMAKE_PREFIX_PATH=#{prefix_path}
-      -DQORE_BUILDTREE_USER_MODULE_PATH=#{formula_opt_prefix("qore-geos-module")}/lib/qore-modules
+      -DQORE_QM_METADATA_ENV=#{qm_env}
       -DQORE_MODULE_DIR=#{lib}/qore-modules
       -DQORE_USER_MODULE_DIR=#{share}/qore-modules
       -DQORE_METADATA_DIR_OVERRIDE=#{share}/qore/metadata
