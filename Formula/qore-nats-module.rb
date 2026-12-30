@@ -8,14 +8,15 @@ class QoreNatsModule < Formula
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
 
+  depends_on "cnats"
   depends_on "openssl@3"
   depends_on "qoretechnologies/qore/qore"
 
   def install
-    prefix_path = %w[qore openssl@3].map { |f| formula_opt_prefix(f) }.join(";")
+    prefix_path = %w[qore cnats openssl@3].map { |f| formula_opt_prefix(f) }.join(";")
     args = %W[
       -DCMAKE_PREFIX_PATH=#{prefix_path}
-      -DNATS_USE_BUNDLED=ON
+      -DNATS_USE_UNPATCHED_SYSTEM_LIBRARY=ON
       -DQORE_MODULE_DIR=#{lib}/qore-modules
       -DQORE_USER_MODULE_DIR=#{share}/qore-modules
       -DQORE_METADATA_DIR_OVERRIDE=#{share}/qore/metadata
