@@ -29,6 +29,7 @@ class Qore < Formula
   depends_on "lz4"
   depends_on "mongo-c-driver"
   depends_on "mpfr"
+  depends_on "onnxruntime"
   # one OpenSSL for the whole process: apache-arrow, libngtcp2 and libnghttp3 use openssl@4
   depends_on "openssl@4"
   depends_on "pcre2"
@@ -42,12 +43,14 @@ class Qore < Formula
   uses_from_macos "zlib"
 
   def install
-    prefix_path = %w[llvm openssl@4 icu4c].map { |f| formula_opt_prefix(f) }.join(";")
+    prefix_path = %w[llvm onnxruntime openssl@4 icu4c].map { |f| formula_opt_prefix(f) }.join(";")
     # Homebrew builds without network access: QORE_REQUIRE_SYSTEM_DEPENDENCIES makes a dependency missing from the
     # formula fail the configuration instead of starting a download of its fallback source.
     args = %W[
       -DSINGLE_COMPILATION_UNIT=ON
       -DQORE_REQUIRE_SYSTEM_DEPENDENCIES=ON
+      -DQORE_WITH_ONNXRUNTIME=ON
+      -DQORE_REQUIRE_ONNXRUNTIME=ON
       -DCMAKE_PREFIX_PATH=#{prefix_path}
       -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@4")}
     ]
@@ -78,5 +81,17 @@ class Qore < Formula
       printf("%s\\n", make_json({"a": 1}));
     QORE
     assert_equal '{"a":1}', shell_output("#{bin}/qore #{testpath}/mods.qr").strip
+
+    # ml ONNX Runtime and tokenizer support
+    (testpath/"ml_onnx.qr").write <<~QORE
+      %requires ml
+      %requires tokenizer
+      auto caps = ML::ml_get_capabilities();
+      if (!caps.has_onnx || !caps.onnx_providers.size()) {
+          throw "TEST-ERROR", sprintf("missing ONNX providers: %y", caps);
+      }
+      printf("ONNX_OK\\n");
+    QORE
+    assert_equal "ONNX_OK", shell_output("#{bin}/qore #{testpath}/ml_onnx.qr").strip
   end
 end

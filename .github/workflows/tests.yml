@@ -27,7 +27,7 @@ jobs:
           ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
       - run: brew style qoretechnologies/qore
       - run: |
-          for f in qore qore-xml-module qore-pgsql-module qore-mysql-module qore-sqlite3-module qore-jni-module qore-python-module qore-ssh2-module qore-fsevent-module qore-magic-module qore-markdown-module qore-msgpack-module qore-ncurses-module qore-odbc-module qore-openldap-module qore-process-module qore-ssh-module qore-sybase-module qore-sysconf-module qore-tar-module qore-uuid-module qore-zip-module qore-zmq-module; do
+          for f in qore qore-xml-module qore-pgsql-module qore-mysql-module qore-sqlite3-module qore-jni-module qore-python-module qore-ssh2-module qore-fsevent-module qore-magic-module qore-markdown-module qore-msgpack-module qore-ncurses-module qore-odbc-module qore-openldap-module qore-process-module qore-ssh-module qore-sybase-module qore-sysconf-module qore-tar-module qore-uuid-module qore-zip-module qore-zmq-module qore-amqp-module qore-cairo-module qore-geos-module qore-git-module qore-grpc-module qore-imagemagick-module qore-kalman-module qore-nats-module qore-pdf-module qore-proj-module qore-treesitter-module qore-vss-module qore-xmlsec-module; do
             brew audit --strict --new --formula "qoretechnologies/qore/$f"
           done
 
@@ -63,6 +63,14 @@ jobs:
       - name: Build and test second module group
         run: |
           for f in qore-fsevent-module qore-magic-module qore-markdown-module qore-msgpack-module qore-ncurses-module qore-odbc-module qore-openldap-module qore-process-module qore-ssh-module qore-sybase-module qore-sysconf-module qore-tar-module qore-uuid-module qore-zip-module qore-zmq-module; do
+            echo "=== $f ==="
+            brew install --HEAD --build-from-source --verbose "qoretechnologies/qore/$f"
+            brew test --verbose "qoretechnologies/qore/$f"
+            brew linkage --test "qoretechnologies/qore/$f"
+          done
+      - name: Build and test third module group
+        run: |
+          for f in qore-amqp-module qore-cairo-module qore-geos-module qore-git-module qore-grpc-module qore-imagemagick-module qore-kalman-module qore-nats-module qore-pdf-module qore-proj-module qore-treesitter-module qore-vss-module qore-xmlsec-module; do
             echo "=== $f ==="
             brew install --HEAD --build-from-source --verbose "qoretechnologies/qore/$f"
             brew test --verbose "qoretechnologies/qore/$f"
