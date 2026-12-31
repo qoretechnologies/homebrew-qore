@@ -10,11 +10,17 @@ brew tap qoretechnologies/qore
 brew install --HEAD qoretechnologies/qore/qore
 ```
 
-Until Qore 3.0.0 is released, the formula builds the `develop` branch (`--HEAD`); from 3.0.0 on, a plain
-`brew install qoretechnologies/qore/qore` installs the release.
+Install binary modules (35 available in this tap, e.g. YAML, JSON, PostgreSQL, gRPC, NATS, XML, Python, JNI):
+
+```sh
+brew install --HEAD qoretechnologies/qore/qore-yaml-module
+```
+
+Until Qore 3.0.0 is released, the formulas build the `develop` branch (`--HEAD`); from 3.0.0 on, a plain
+`brew install qoretechnologies/qore/qore` (and `brew install qoretechnologies/qore/qore-<name>-module`) installs the release.
 
 Qore is also packaged in [MacPorts](https://ports.macports.org/port/qore/) (`sudo port install qore`).
 
 ## Documentation
 
-https://docs.qore.org/current
+https://docs.qore.org/3.0/
