@@ -10,10 +10,10 @@ brew tap qoretechnologies/qore
 brew install --HEAD qoretechnologies/qore/qore
 ```
 
-Install binary modules (35 available in this tap, e.g. YAML, JSON, PostgreSQL, gRPC, NATS, XML, Python, JNI):
+Install binary modules (35 available in this tap, e.g. XML, PostgreSQL, MySQL, gRPC, NATS, Python, JNI; YAML and JSON are built into `qore`):
 
 ```sh
-brew install --HEAD qoretechnologies/qore/qore-yaml-module
+brew install --HEAD qoretechnologies/qore/qore-xml-module
 ```
 
 Until Qore 3.0.0 is released, the formulas build the `develop` branch (`--HEAD`); from 3.0.0 on, a plain
